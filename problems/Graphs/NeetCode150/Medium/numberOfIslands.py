@@ -1,42 +1,23 @@
 class Solution:
-	def numIslands(self, grid: list[list[str]]) -> int:
-		islands = 0
+	def numIslands(self, grid: list[list[int]]) -> int:
 		ROWS, COLS = len(grid), len(grid[0])
+		num_islands = 0
 		visited = set()
 
-		def bfs(matrix, r, c):
-			nonlocal islands
-			if (
-				min(r, c) < 0
-				or r == ROWS - 1
-				or c == COLS - 1
-				or matrix[r][c] == "0"
-				or (r, c) in visited
-			):
+		def dfs(r, c):
+			if min(r, c) < 0 or r >= ROWS or c >= COLS or (r, c) in visited or grid[r][c] == 0:
 				return
 
-			if matrix[r][c] == "1":
-				islands += 1
-
 			visited.add((r, c))
+			dfs(r + 1, c)
+			dfs(r - 1, c)
+			dfs(r, c + 1)
+			dfs(r, c - 1)
 
-			bfs(matrix, r + 1, c)
-			bfs(matrix, r - 1, c)
-			bfs(matrix, r, c + 1)
-			bfs(matrix, r, c - 1)
+		for i in range(ROWS):
+			for j in range(COLS):
+				if grid[i][j] == 1 and (i, j) not in visited:
+					num_islands += 1
+					dfs(i, j)
 
-		bfs(grid, 0, 0)
-		return islands
-
-
-s = Solution()
-print(
-	s.numIslands(
-		[
-			["1", "1", "1", "1", "0"],
-			["0", "1", "0", "1", "0"],
-			["1", "1", "0", "0", "0"],
-			["0", "0", "0", "0", "0"],
-		]
-	)
-)
+		return num_islands
