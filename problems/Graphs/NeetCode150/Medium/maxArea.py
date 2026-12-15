@@ -28,7 +28,3 @@ class Solution:
 					iter_area = 0
 
 		return max_area
-
-
-s = Solution()
-print(s.maxArea([[1, 1, 0, 1], [0, 1, 0, 1], [0, 0, 0, 0], [1, 1, 1, 0]]))
