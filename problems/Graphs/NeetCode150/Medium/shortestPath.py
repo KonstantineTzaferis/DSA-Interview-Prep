@@ -18,7 +18,7 @@ class Solution:
 				r, c = queue.popleft()
 				if r == ROWS - 1 and c == COLS - 1:
 					return length
-
+					# Ensure 8 directional path traversal
 				neighbors = [[0, 1], [0, -1], [1, 0], [-1, 0], [1, 1], [-1, -1], [-1, 1], [1, -1]]
 				for dr, dc in neighbors:
 					if (
